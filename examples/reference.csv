@@ -1,0 +1,7 @@
+inspection_id,device_id,start_date,inspection_date,units_checked,defects,temperature_c,passed,shift,note
+INSP-0001,DEVICE-A,2026-10-01,2026-10-01,100,1,22,true,AM,
+INSP-0002,DEVICE-B,2026-10-02,2026-10-02,100,0,24,true,PM,synthetic
+INSP-0003,DEVICE-A,2026-10-03,2026-10-03,100,3,23,true,AM,
+INSP-0004,DEVICE-B,2026-10-04,2026-10-04,100,1,25,true,PM,
+INSP-0005,DEVICE-A,2026-10-05,2026-10-05,100,2,24,true,AM,
+INSP-0006,DEVICE-C,2026-10-06,2026-10-06,100,2,23,true,PM,

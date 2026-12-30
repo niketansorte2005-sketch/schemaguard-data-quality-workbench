@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "allow_extra_columns": false,
+  "columns": {
+    "inspection_id": {"type": "string", "pattern": "INSP-[0-9]{4}"},
+    "device_id": {"type": "string", "pattern": "DEVICE-[ABC]", "allowed": ["DEVICE-A", "DEVICE-B", "DEVICE-C"], "profile_categories": true},
+    "start_date": {"type": "date"},
+    "inspection_date": {"type": "date"},
+    "units_checked": {"type": "integer", "min": 1, "max": 1000},
+    "defects": {"type": "integer", "min": 0, "max": 1000},
+    "temperature_c": {"type": "number", "min": 0, "max": 100},
+    "passed": {"type": "boolean"},
+    "shift": {"type": "string", "allowed": ["AM", "PM"], "profile_categories": true},
+    "note": {"type": "string", "nullable": true}
+  },
+  "unique_keys": [["inspection_id"]],
+  "relationships": [
+    {"left": "defects", "operator": "le", "right": "units_checked"},
+    {"left": "start_date", "operator": "le", "right": "inspection_date"}
+  ]
+}

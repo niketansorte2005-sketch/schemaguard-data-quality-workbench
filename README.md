@@ -1,5 +1,9 @@
 # SchemaGuard Data Quality Workbench
 
+[![Tests](https://github.com/niketansorte2005-sketch/schemaguard-data-quality-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/niketansorte2005-sketch/schemaguard-data-quality-workbench/actions/workflows/ci.yml)
+
+[Verified GitHub Actions run](https://github.com/niketansorte2005-sketch/schemaguard-data-quality-workbench/actions/runs/52763929858) · Workflow runs the repository's documented tests and demo.
+
 **Local, explainable CSV validation and drift monitoring for data pipelines.**
 
 SchemaGuard helps developers check whether incoming tabular data follows a contract *before* sending it to a dashboard, analytical model or downstream process. It detects invalid types, missing fields, out-of-range values, duplicate keys and cross-field inconsistencies, profiles accepted values, compares them with a reference snapshot, and exports a portable HTML quality report plus aggregate SQLite run history.
@@ -54,6 +58,17 @@ The comparison command intentionally returns exit code **1** on the example data
 Examples of tuning: `--max-invalid-rate 0.05` allows at most 5% invalid rows; `--max-diagnostics 10` limits diagnostic examples without hiding total counts; `--allow-drift` records drift but does not fail the quality gate; `--allow-empty` explicitly permits header-only files. By default any invalid row, detected drift or empty dataset fails the corresponding gate.
 
 Optional installation if setuptools is available: `python -m pip install --no-build-isolation .`. The module invocation works without packaging tools.
+
+## Recorded demo results
+
+![Actual quality metrics from the synthetic example](docs/demo/report-summary.png)
+
+*These values come from the actual included example pipeline: 6 records, 4 invalid rows, 9 violations and 11 drift flags. The intentionally bad incoming data correctly failed the quality gate.*
+
+- [Generated comparison report (HTML, download and open locally)](docs/demo/comparison.html)
+- [Generated comparison data (JSON)](docs/demo/comparison.json)
+
+Reproduce with `python examples/run_demo.py`. The artifacts contain synthetic example records and aggregate metrics only.
 
 ## Data contract
 

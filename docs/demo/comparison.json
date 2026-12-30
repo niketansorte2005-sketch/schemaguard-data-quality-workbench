@@ -1,0 +1,409 @@
+{
+  "report_version": 1,
+  "kind": "comparison",
+  "created_at": "2026-12-30T13:52:18.914338+00:00",
+  "current": {
+    "report_version": 1,
+    "kind": "scan",
+    "created_at": "2026-12-30T13:52:18.911741+00:00",
+    "dataset": "incoming.csv",
+    "schema_fingerprint": "2c58bad5204190b374a71d74797e603e6d0245fc1f4b69e77d64daceecaa88be",
+    "rows": 6,
+    "invalid_rows": 4,
+    "valid_rows": 2,
+    "profiled_rows": 6,
+    "invalid_row_rate": 0.6666666666666666,
+    "error_count": 9,
+    "rule_counts": {
+      "ALLOWED": 1,
+      "DUPLICATE": 1,
+      "MIN": 2,
+      "PATTERN": 1,
+      "RELATIONSHIP": 2,
+      "TYPE": 2
+    },
+    "diagnostics": [
+      {
+        "row": 3,
+        "column": "inspection_id",
+        "code": "DUPLICATE",
+        "detail": "first seen at row 2"
+      },
+      {
+        "row": 4,
+        "column": "defects",
+        "code": "RELATIONSHIP",
+        "detail": "defects le units_checked"
+      },
+      {
+        "row": 4,
+        "column": "start_date",
+        "code": "RELATIONSHIP",
+        "detail": "start_date le inspection_date"
+      },
+      {
+        "row": 5,
+        "column": "device_id",
+        "code": "PATTERN",
+        "detail": null
+      },
+      {
+        "row": 5,
+        "column": "device_id",
+        "code": "ALLOWED",
+        "detail": null
+      },
+      {
+        "row": 5,
+        "column": "temperature_c",
+        "code": "TYPE",
+        "detail": null
+      },
+      {
+        "row": 6,
+        "column": "units_checked",
+        "code": "MIN",
+        "detail": null
+      },
+      {
+        "row": 6,
+        "column": "defects",
+        "code": "MIN",
+        "detail": null
+      },
+      {
+        "row": 6,
+        "column": "passed",
+        "code": "TYPE",
+        "detail": null
+      }
+    ],
+    "omitted_diagnostics": 0,
+    "profiles": {
+      "inspection_id": {
+        "type": "string",
+        "valid": 6,
+        "missing": 0,
+        "invalid": 0,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.0
+      },
+      "device_id": {
+        "type": "string",
+        "valid": 5,
+        "missing": 0,
+        "invalid": 1,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "categories": {
+          "DEVICE-B": 4,
+          "DEVICE-C": 1
+        },
+        "category_overflow": false
+      },
+      "start_date": {
+        "type": "date",
+        "valid": 6,
+        "missing": 0,
+        "invalid": 0,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.0
+      },
+      "inspection_date": {
+        "type": "date",
+        "valid": 6,
+        "missing": 0,
+        "invalid": 0,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.0
+      },
+      "units_checked": {
+        "type": "integer",
+        "valid": 5,
+        "missing": 0,
+        "invalid": 1,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "numeric": {
+          "mean": 102.0,
+          "stddev": 3.999999999999999,
+          "min": 100.0,
+          "max": 110.0
+        }
+      },
+      "defects": {
+        "type": "integer",
+        "valid": 5,
+        "missing": 0,
+        "invalid": 1,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "numeric": {
+          "mean": 22.4,
+          "stddev": 39.3069968326251,
+          "min": 2.0,
+          "max": 101.0
+        }
+      },
+      "temperature_c": {
+        "type": "number",
+        "valid": 5,
+        "missing": 0,
+        "invalid": 1,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "numeric": {
+          "mean": 35.8,
+          "stddev": 0.7483314773547888,
+          "min": 35.0,
+          "max": 37.0
+        }
+      },
+      "passed": {
+        "type": "boolean",
+        "valid": 5,
+        "missing": 0,
+        "invalid": 1,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.16666666666666666
+      },
+      "shift": {
+        "type": "string",
+        "valid": 6,
+        "missing": 0,
+        "invalid": 0,
+        "missing_rate": 0.0,
+        "invalid_rate": 0.0,
+        "categories": {
+          "AM": 1,
+          "PM": 5
+        },
+        "category_overflow": false
+      },
+      "note": {
+        "type": "string",
+        "valid": 0,
+        "missing": 6,
+        "invalid": 0,
+        "missing_rate": 1.0,
+        "invalid_rate": 0.0
+      }
+    }
+  },
+  "baseline_dataset": "reference.csv",
+  "drift": {
+    "flagged_count": 11,
+    "metrics": [
+      {
+        "column": "inspection_id",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "inspection_id",
+        "metric": "invalid_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "device_id",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "device_id",
+        "metric": "invalid_rate_delta",
+        "value": 0.16666666666666666,
+        "threshold": 0.1,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "device_id",
+        "metric": "category_tv",
+        "value": 0.5,
+        "threshold": 0.2,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "start_date",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "start_date",
+        "metric": "invalid_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "inspection_date",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "inspection_date",
+        "metric": "invalid_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "units_checked",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "units_checked",
+        "metric": "invalid_rate_delta",
+        "value": 0.16666666666666666,
+        "threshold": 0.1,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "units_checked",
+        "metric": "mean_shift",
+        "value": 20000.0,
+        "threshold": 2.0,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "defects",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "defects",
+        "metric": "invalid_rate_delta",
+        "value": 0.16666666666666666,
+        "threshold": 0.1,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "defects",
+        "metric": "mean_shift",
+        "value": 21.82933805684451,
+        "threshold": 2.0,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "temperature_c",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "temperature_c",
+        "metric": "invalid_rate_delta",
+        "value": 0.16666666666666666,
+        "threshold": 0.1,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "temperature_c",
+        "metric": "mean_shift",
+        "value": 12.846931009530497,
+        "threshold": 2.0,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "passed",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "passed",
+        "metric": "invalid_rate_delta",
+        "value": 0.16666666666666666,
+        "threshold": 0.1,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "shift",
+        "metric": "missing_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "shift",
+        "metric": "invalid_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      },
+      {
+        "column": "shift",
+        "metric": "category_tv",
+        "value": 0.33333333333333337,
+        "threshold": 0.2,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "note",
+        "metric": "missing_rate_delta",
+        "value": 0.16666666666666663,
+        "threshold": 0.1,
+        "flagged": true,
+        "note": null
+      },
+      {
+        "column": "note",
+        "metric": "invalid_rate_delta",
+        "value": 0.0,
+        "threshold": 0.1,
+        "flagged": false,
+        "note": null
+      }
+    ]
+  },
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "invalid row rate exceeds limit",
+      "baseline drift detected"
+    ],
+    "max_invalid_rate": 0.0,
+    "allow_empty": false,
+    "allow_drift": false
+  }
+}
